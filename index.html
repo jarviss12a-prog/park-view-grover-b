@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Park View Grocer — Fresh. Local. Lincoln Park.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --sage: #6b8f71;
+  --sage-light: #8fb096;
+  --sage-dark: #4a6b4e;
+  --cream: #faf8f4;
+  --warm-white: #ffffff;
+  --dark: #1a1a1a;
+  --gray: #666;
+  --light-gray: #e8e4de;
+}
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); line-height: 1.6; }
+h1, h2, h3 { font-family: 'DM Serif Display', serif; font-weight: 400; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(250,248,244,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--light-gray); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 1.2rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+.logo { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--sage-dark); }
+.logo small { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; color: var(--gray); display: block; letter-spacing: 3px; text-transform: uppercase; font-weight: 400; }
+nav ul { list-style: none; display: flex; gap: 2.5rem; }
+nav ul a { font-size: 0.85rem; color: var(--gray); font-weight: 500; transition: color 0.3s; }
+nav ul a:hover { color: var(--sage-dark); }
+.nav-btn { background: var(--sage); color: white; padding: 0.7rem 1.8rem; border-radius: 100px; font-size: 0.8rem; font-weight: 600; transition: background 0.3s; }
+.nav-btn:hover { background: var(--sage-dark); }
+
+/* HERO */
+.hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; max-width: 1400px; margin: 0 auto; padding: 7rem 2rem 4rem; gap: 4rem; }
+.hero-text { padding: 2rem 0; }
+.hero-badge { display: inline-block; background: rgba(107,143,113,0.1); color: var(--sage-dark); padding: 0.5rem 1.2rem; border-radius: 100px; font-size: 0.8rem; font-weight: 600; margin-bottom: 2rem; }
+.hero h1 { font-size: clamp(2.8rem, 5.5vw, 4.5rem); line-height: 1.1; margin-bottom: 1.5rem; color: var(--dark); }
+.hero h1 span { color: var(--sage); }
+.hero p { font-size: 1.1rem; color: var(--gray); max-width: 480px; margin-bottom: 2.5rem; line-height: 1.8; }
+.hero-btns { display: flex; gap: 1rem; align-items: center; }
+.btn-fill { background: var(--sage); color: white; padding: 1rem 2.5rem; border-radius: 100px; font-size: 0.9rem; font-weight: 600; transition: all 0.3s; display: inline-block; }
+.btn-fill:hover { background: var(--sage-dark); transform: translateY(-2px); }
+.btn-text { color: var(--sage-dark); font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+.btn-text::after { content: '→'; transition: transform 0.3s; }
+.btn-text:hover::after { transform: translateX(4px); }
+.hero-img { border-radius: 24px; overflow: hidden; aspect-ratio: 3/4; max-height: 650px; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* STRIP */
+.strip { background: var(--sage); padding: 1.2rem 2rem; display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+.strip span { color: white; font-size: 0.85rem; font-weight: 500; letter-spacing: 1px; }
+.strip span::before { content: '●'; margin-right: 0.75rem; opacity: 0.5; font-size: 0.5rem; vertical-align: middle; }
+
+/* DEPARTMENTS */
+.departments { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-header h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.75rem; }
+.section-header p { color: var(--gray); font-size: 1rem; max-width: 500px; margin: 0 auto; }
+.dept-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.dept-card { background: white; border-radius: 16px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+.dept-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+.dept-card-img { aspect-ratio: 1; overflow: hidden; }
+.dept-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.dept-card-body { padding: 1.5rem; }
+.dept-card-body h3 { font-size: 1.2rem; margin-bottom: 0.4rem; color: var(--dark); }
+.dept-card-body p { font-size: 0.85rem; color: var(--gray); }
+
+/* ABOUT */
+.about { padding: 6rem 2rem; background: white; }
+.about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about-img { border-radius: 24px; overflow: hidden; aspect-ratio: 1; }
+.about-img img { width: 100%; height: 100%; object-fit: cover; }
+.about-text h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); margin-bottom: 1.5rem; }
+.about-text p { color: var(--gray); margin-bottom: 1.2rem; line-height: 1.8; }
+.about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--light-gray); }
+.stat-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--sage); }
+.stat-label { font-size: 0.8rem; color: var(--gray); margin-top: 0.25rem; }
+
+/* HOURS */
+.hours-section { padding: 6rem 2rem; }
+.hours-inner { max-width: 900px; margin: 0 auto; background: white; border-radius: 24px; padding: 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.hours-left h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+.hours-left .addr { color: var(--sage-dark); font-weight: 500; margin-bottom: 2rem; }
+.hours-left .phone { font-size: 1.5rem; font-family: 'DM Serif Display', serif; color: var(--dark); }
+.hours-right h3 { font-size: 1.2rem; font-family: 'DM Sans', sans-serif; font-weight: 600; margin-bottom: 1.5rem; color: var(--sage-dark); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; }
+.hour-row { display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid var(--light-gray); }
+.hour-row:last-child { border: none; }
+.hour-row .time { font-weight: 600; color: var(--sage-dark); }
+
+/* FOOTER */
+footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 3rem 2rem; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-brand { font-family: 'DM Serif Display', serif; color: white; font-size: 1.2rem; }
+.footer-links { display: flex; gap: 2rem; }
+.footer-links a { font-size: 0.85rem; transition: color 0.3s; }
+.footer-links a:hover { color: white; }
+.footer-credit { width: 100%; text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.75rem; }
+
+@media (max-width: 768px) {
+  nav ul { display: none; }
+  .hero { grid-template-columns: 1fr; padding-top: 6rem; }
+  .hero-img { max-height: 400px; }
+  .dept-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-inner { grid-template-columns: 1fr; }
+  .hours-inner { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">Park View Grocer<small>Lincoln Park Market</small></a>
+    <ul>
+      <li><a href="#departments">Departments</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#hours">Hours & Location</a></li>
+    </ul>
+    <a href="#hours" class="nav-btn">Order Online</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">🌿 Lincoln Park's Neighborhood Market</div>
+    <h1>Fresh. Local. <span>Always</span> Good.</h1>
+    <p>Your go-to grocery just steps from Lincoln Park Zoo. Curated produce, artisan baked goods, and everything your kitchen needs.</p>
+    <div class="hero-btns">
+      <a href="#departments" class="btn-fill">Explore Our Aisles</a>
+      <a href="#hours" class="btn-text">Visit us today</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80" alt="Fresh produce at Park View Grocer">
+  </div>
+</section>
+
+<div class="strip">
+  <span>Fresh Produce</span>
+  <span>Deli & Prepared Foods</span>
+  <span>Wine & Spirits</span>
+  <span>Artisan Bakery</span>
+</div>
+
+<section class="departments" id="departments">
+  <div class="section-header">
+    <h2>Our Departments</h2>
+    <p>Each department is stocked with care — from farm-fresh fruits to oven-warm bread.</p>
+  </div>
+  <div class="dept-grid">
+    <div class="dept-card">
+      <div class="dept-card-img">
+        <img src="https://images.unsplash.com/photo-1573246123716-6b1782bfc499?w=500&q=80" alt="Fresh Produce">
+      </div>
+      <div class="dept-card-body">
+        <h3>Fresh Produce</h3>
+        <p>Seasonal fruits & vegetables sourced from local farms</p>
+      </div>
+    </div>
+    <div class="dept-card">
+      <div class="dept-card-img">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80" alt="Deli & Prepared Foods">
+      </div>
+      <div class="dept-card-body">
+        <h3>Deli & Prepared Foods</h3>
+        <p>Ready-to-eat meals made fresh daily</p>
+      </div>
+    </div>
+    <div class="dept-card">
+      <div class="dept-card-img">
+        <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=500&q=80" alt="Wine & Spirits">
+      </div>
+      <div class="dept-card-body">
+        <h3>Wine & Spirits</h3>
+        <p>Curated selections for every palate & occasion</p>
+      </div>
+    </div>
+    <div class="dept-card">
+      <div class="dept-card-img">
+        <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=500&q=80" alt="Artisan Bakery">
+      </div>
+      <div class="dept-card-body">
+        <h3>Artisan Bakery</h3>
+        <p>Breads, pastries & cakes baked in-house</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=700&q=80" alt="Market atmosphere">
+    </div>
+    <div class="about-text">
+      <h2>More Than a Grocery Store</h2>
+      <p>Park View Grocer is the heart of Lincoln Park's food scene. We believe in knowing where your food comes from, supporting local producers, and making every shopping trip a pleasure.</p>
+      <p>Whether you're grabbing coffee before a morning jog or picking up dinner after a day at the zoo, we're here — your neighbors, your market.</p>
+      <div class="about-stats">
+        <div><div class="stat-num">50+</div><div class="stat-label">Local Suppliers</div></div>
+        <div><div class="stat-num">7</div><div class="stat-label">Days a Week</div></div>
+        <div><div class="stat-num">1</div><div class="stat-label">Great Neighborhood</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hours-section" id="hours">
+  <div class="section-header">
+    <h2>Come Say Hi</h2>
+    <p>We're right on Clark Street, across from Lincoln Park Zoo.</p>
+  </div>
+  <div class="hours-inner">
+    <div class="hours-left">
+      <h2>Park View Grocer</h2>
+      <div class="addr">1940 N Clark St, Chicago, IL 60614</div>
+      <div class="phone">(773) 698-8607</div>
+    </div>
+    <div class="hours-right">
+      <h3>Store Hours</h3>
+      <div class="hour-row"><span>Monday – Saturday</span><span class="time">8am – 10pm</span></div>
+      <div class="hour-row"><span>Sunday</span><span class="time">8am – 9pm</span></div>
+      <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--light-gray);">
+        <p style="font-size:0.75rem; text-transform:uppercase; letter-spacing:2px; color:var(--gray); margin-bottom:0.75rem;">Delivery Available</p>
+        <div style="display:inline-flex; align-items:center; gap:0.6rem; background:white; border:2px solid #FF3008; padding:0.6rem 1.5rem; border-radius:100px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#FF3008"/><path d="M7.5 11.5C7.5 9.01 9.51 7 12 7s4.5 2.01 4.5 4.5H7.5z" fill="#fff"/><circle cx="12" cy="14.5" r="1.5" fill="#fff"/></svg>
+          <span style="color:#FF3008; font-weight:700; font-size:0.85rem;">Order on DoorDash</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Park View Grocer</div>
+    <div class="footer-links">
+      <a href="#departments">Departments</a>
+      <a href="#about">About</a>
+      <a href="#hours">Visit</a>
+    </div>
+    <div class="footer-credit">© 2026 Park View Grocer · 1940 N Clark St, Chicago, IL 60614 · Website by Corner Digital Group</div>
+  </div>
+</footer>
+
+</body>
+</html>
